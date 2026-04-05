@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乌干达野生动物观察指南 - Uganda Safari Guide | 马拉野保学院报告</title>
+    
+    <!-- Chosen Palette: Simba Safari Theme. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        safari: {
+                            light: '#F4F1EA',   // Savannah Sand
+                            card: '#FFFFFF',
+                            dark: '#2C3E2D',    // Deep Forest
+                            primary: '#4A6741', // Simba's Outdoor Green
+                            accent: '#D32F2F',  // Simba's Maasai Red
+                            muted: '#7A8B7A'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F4F1EA;
+            color: #2C3E2D;
+            scroll-behavior: smooth;
+        }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container { height: 350px; max-width: 800px; }
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #F4F1EA; 
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(74, 103, 65, 0.4); 
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(74, 103, 65, 0.7); 
+        }
+        
+        .nav-btn.active {
+            background-color: #4A6741;
+            color: white;
+            border-color: #4A6741;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .nav-btn.active .icon-span {
+            transform: scale(1.1);
+        }
+        .nav-btn.active .text-gray-500 {
+            color: rgba(255, 255, 255, 0.8) !important;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header Section -->
+    <header class="bg-safari-primary text-white py-16 px-6 shadow-xl relative overflow-hidden border-b-4 border-safari-accent">
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="inline-block bg-safari-accent text-white font-bold tracking-widest text-xs px-3 py-1 rounded-full mb-4 uppercase shadow-sm">
+                马拉野保学院 | 2026年度首发
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-1 leading-tight tracking-tight">
+                乌干达野生动物观察指南
+            </h1>
+            <div class="text-2xl md:text-4xl font-bold text-yellow-400 mb-4 tracking-wider uppercase drop-shadow-sm">
+                Uganda Safari Guide
+            </div>
+            <h2 class="text-xl md:text-2xl font-light text-gray-200 max-w-3xl">
+                各大国家公园与自然保护区物种与可见率深度剖析
+            </h2>
+            <p class="mt-6 text-sm text-gray-300 max-w-2xl border-l-2 border-safari-accent pl-4 leading-relaxed">
+                致敬每一位在野外探索的保护者。本文档为像星巴（Simba）一样致力于非洲野生动物保护的专业人士及爱好者提供权威的数据支撑与路线规划参考。
+            </p>
+        </div>
+        <!-- Decorative Background -->
+        <div class="absolute -top-10 -right-10 opacity-10 pointer-events-none text-[20rem] leading-none select-none">🐘</div>
+        <div class="absolute bottom-0 right-1/4 opacity-5 pointer-events-none text-[15rem] leading-none select-none">🦍</div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-12 space-y-16">
+
+        <!-- Macro Stats Section -->
+        <section id="introduction" class="bg-safari-card p-6 md:p-10 rounded-3xl shadow-md border border-gray-100">
+            <div class="flex flex-col md:flex-row gap-10">
+                <div class="md:w-1/2 space-y-6">
+                    <h3 class="text-3xl font-bold text-safari-dark flex items-center gap-3">
+                        <span class="text-safari-accent">🌍</span> 生态分布宏观范式
+                    </h3>
+                    <p class="text-lg text-safari-muted leading-relaxed text-justify">
+                        在东非大裂谷的西支——阿尔伯丁裂谷的地理交汇处，乌干达呈现出非洲大陆最为复杂的生态剧场。这里捕获了从广袤的稀树草原到茂密的赤道雨林的完整生态过渡带。
+                    </p>
+                    <p class="text-base text-safari-muted leading-relaxed text-justify">
+                        2026年是保护经济学的关键转折点。根据乌干达野生动物管理局（UWA）的最新数据，极度濒危的灵长类动物与典型的大型哺乳动物在这里实现了地理上的近距离共存。
+                    </p>
+                </div>
+                
+                <div class="md:w-1/2 grid grid-cols-2 gap-4 counter-section">
+                    <div class="bg-safari-light p-6 rounded-2xl text-center border border-gray-200 shadow-sm hover:-translate-y-1 transition duration-300">
+                        <div class="text-4xl font-black text-safari-primary mb-2" id="stat-np">0</div>
+                        <div class="text-sm font-bold text-safari-dark">国家公园</div>
+                    </div>
+                    <div class="bg-safari-light p-6 rounded-2xl text-center border border-gray-200 shadow-sm hover:-translate-y-1 transition duration-300">
+                        <div class="text-4xl font-black text-safari-primary mb-2" id="stat-wr">0</div>
+                        <div class="text-sm font-bold text-safari-dark">野生动物保护区</div>
+                    </div>
+                    <div class="bg-safari-light p-6 rounded-2xl text-center border border-gray-200 shadow-sm hover:-translate-y-1 transition duration-300">
+                        <div class="text-4xl font-black text-safari-primary mb-2" id="stat-ws">0</div>
+                        <div class="text-sm font-bold text-safari-dark">野生动物禁猎区</div>
+                    </div>
+                    <div class="bg-safari-light p-6 rounded-2xl text-center border border-gray-200 shadow-sm hover:-translate-y-1 transition duration-300 border-b-4 border-b-safari-accent">
+                        <div class="text-4xl font-black text-safari-accent mb-2" id="stat-cw">0</div>
+                        <div class="text-sm font-bold text-safari-dark">社区管理区</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Simba's Expedition Footprint Section -->
+        <section id="simba-footprint" class="bg-white p-8 md:p-12 rounded-3xl shadow-xl border-t-[6px] border-safari-accent relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-safari-primary rounded-bl-full -z-10 opacity-5"></div>
+            <div class="absolute bottom-0 left-0 w-40 h-40 bg-safari-accent rounded-tr-full -z-10 opacity-5"></div>
+
+            <div class="flex flex-col lg:flex-row gap-10 items-center relative z-10">
+                <!-- Simba Profile Card -->
+                <div class="lg:w-1/3 flex flex-col items-center text-center space-y-4 bg-safari-light p-6 rounded-2xl border border-gray-200">
+                    <div class="w-32 h-32 rounded-full border-4 border-white flex items-center justify-center text-6xl shadow-lg relative overflow-hidden bg-[#4A6741]">
+                        <div class="absolute bottom-0 w-full h-[45%] bg-[#D32F2F]"></div>
+                        <span class="relative z-10 -translate-y-2">🤠</span>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-safari-dark tracking-wide">星巴 (Simba)</h3>
+                        <p class="text-safari-accent font-bold text-sm uppercase tracking-widest mt-1">野生动物保护探险家</p>
+                        <p class="text-xs text-gray-500 mt-2 font-medium">📍 常驻：肯尼亚 马赛马拉</p>
+                    </div>
+                    <p class="text-safari-muted text-sm leading-relaxed text-justify mt-2 border-t border-gray-200 pt-4">
+                        作为致力于保护非洲野生动物栖息地的中国探险家，我常年与狮子等野生动物为伴，身穿绿色户外服，披着标志性的马赛红披风穿梭于非洲旷野，希望能激励更多全球华人参与到野保事业中。
+                    </p>
+                </div>
+
+                <!-- Expedition Details -->
+                <div class="lg:w-2/3 w-full">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="bg-safari-accent text-white p-2 rounded-lg text-xl shadow-md">🧭</span>
+                        <h4 class="text-2xl font-bold text-safari-dark">2025年 乌干达先锋考察纪实</h4>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 text-sm">
+                        <div class="bg-gray-50 p-4 rounded-xl border-l-4 border-safari-primary shadow-sm">
+                            <span class="block text-gray-400 font-bold mb-1 uppercase text-xs">考察周期</span>
+                            <span class="text-safari-dark font-semibold text-base">2025.05.25 — 06.07</span>
+                            <span class="block text-gray-500 mt-1">历时近2周的密集野外考察</span>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl border-l-4 border-safari-primary shadow-sm">
+                            <span class="block text-gray-400 font-bold mb-1 uppercase text-xs">核心目的</span>
+                            <span class="text-safari-dark font-semibold text-base">地理与生物多样性调查</span>
+                            <span class="block text-gray-500 mt-1">深入乌干达西部及西北部核心生境</span>
+                        </div>
+                    </div>
+
+                    <p class="text-safari-muted font-bold mb-3 text-sm">点击下方我踏足过的保护区，直达观测数据：</p>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="scrollToAndSelect('kibale')" class="px-4 py-2 bg-white border-2 border-safari-primary text-safari-primary hover:bg-safari-primary hover:text-white transition-colors rounded-xl text-sm font-bold flex items-center gap-2 shadow-sm">
+                            <span class="text-lg">🐒</span> 基巴莱
+                        </button>
+                        <button onclick="scrollToAndSelect('rwenzori')" class="px-4 py-2 bg-white border-2 border-safari-primary text-safari-primary hover:bg-safari-primary hover:text-white transition-colors rounded-xl text-sm font-bold flex items-center gap-2 shadow-sm">
+                            <span class="text-lg">⛰️</span> 鲁文佐里山
+                        </button>
+                        <button onclick="scrollToAndSelect('queen_elizabeth')" class="px-4 py-2 bg-white border-2 border-safari-primary text-safari-primary hover:bg-safari-primary hover:text-white transition-colors rounded-xl text-sm font-bold flex items-center gap-2 shadow-sm">
+                            <span class="text-lg">🦁</span> 伊丽莎白女王
+                        </button>
+                        <button onclick="scrollToAndSelect('lake_mburo')" class="px-4 py-2 bg-white border-2 border-safari-primary text-safari-primary hover:bg-safari-primary hover:text-white transition-colors rounded-xl text-sm font-bold flex items-center gap-2 shadow-sm">
+                            <span class="text-lg">🦓</span> 姆布罗湖
+                        </button>
+                        <button onclick="scrollToAndSelect('murchison')" class="px-4 py-2 bg-white border-2 border-safari-primary text-safari-primary hover:bg-safari-primary hover:text-white transition-colors rounded-xl text-sm font-bold flex items-center gap-2 shadow-sm">
+                            <span class="text-lg">🦒</span> 默奇森瀑布
+                        </button>
+                        <button onclick="scrollToAndSelect('ziwa_rhino')" class="px-4 py-2 bg-white border-2 border-safari-primary text-safari-primary hover:bg-safari-primary hover:text-white transition-colors rounded-xl text-sm font-bold flex items-center gap-2 shadow-sm">
+                            <span class="text-lg">🦏</span> 奇瓦犀牛
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Dashboard Section -->
+        <section id="interactive-explorer" class="scroll-mt-10">
+            <div class="mb-8">
+                <h3 class="text-3xl font-bold text-safari-dark border-l-4 border-safari-accent pl-4">核心保护区观测概率推演</h3>
+                <p class="text-safari-muted mt-3 max-w-3xl pl-5">
+                    基于2026年最新调研及星巴的一线考察数据，本模块动态展示各核心保护区的物种单次游览可见率（%）。
+                </p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row bg-safari-card rounded-3xl shadow-xl border border-gray-200 overflow-hidden">
+                <!-- Park Selector -->
+                <div class="w-full lg:w-[35%] bg-safari-light p-4 flex flex-row lg:flex-col gap-3 overflow-x-auto lg:overflow-y-auto lg:h-[700px] custom-scrollbar border-b lg:border-b-0 lg:border-r border-gray-200 z-10">
+                    <h4 class="hidden lg:block font-bold text-xs text-safari-muted uppercase tracking-widest mb-2 px-2">保护区索引</h4>
+                    <div id="park-list" class="flex lg:flex-col gap-2 min-w-max lg:min-w-0 pb-2 lg:pb-0">
+                        <!-- JS Dynamically populates this -->
+                    </div>
+                </div>
+
+                <!-- Park Details & Chart -->
+                <div class="w-full lg:w-[65%] p-6 md:p-10 flex flex-col bg-white lg:h-[700px] overflow-y-auto custom-scrollbar">
+                    <div id="park-details" class="transition-all duration-300 ease-in-out opacity-0 transform translate-y-4 flex-grow flex flex-col">
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="bg-safari-light p-3 rounded-2xl text-4xl shadow-sm border border-gray-100" id="park-icon">🌳</div>
+                            <div>
+                                <h2 id="park-title" class="text-2xl md:text-3xl font-bold text-safari-dark mb-1">加载中...</h2>
+                                <h3 id="park-title-en" class="text-sm text-safari-muted font-medium mb-2 tracking-wide uppercase">Loading...</h3>
+                                <span id="park-tag" class="text-xs font-bold px-2 py-1 bg-safari-accent text-white rounded text-opacity-90">标签</span>
+                            </div>
+                        </div>
+                        
+                        <p id="park-desc" class="text-safari-dark font-bold mb-4 leading-relaxed text-sm md:text-base bg-safari-light p-4 rounded-xl border-l-4 border-safari-primary">
+                            正在读取保护区生态数据...
+                        </p>
+                        
+                        <div id="park-long-desc" class="text-safari-muted mb-8 leading-relaxed text-sm space-y-4 text-justify">
+                            <!-- JS Dynamically populates this -->
+                        </div>
+                        
+                        <div class="flex-grow flex flex-col justify-end mt-auto">
+                            <div class="flex justify-between items-end mb-4 pt-6 border-t border-gray-100">
+                                <h4 class="font-bold text-safari-dark">关键物种观测成功率</h4>
+                                <span class="text-xs text-gray-400">单次Game Drive/Trekking统计</span>
+                            </div>
+                            <div class="chart-container bg-gray-50 rounded-2xl p-4 border border-gray-100 shadow-inner">
+                                <canvas id="visibilityChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cross Analysis & Ecosystem Section -->
+        <section id="cross-analysis" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Comparison Chart -->
+            <div class="bg-safari-card p-6 md:p-8 rounded-3xl shadow-md border border-gray-100 flex flex-col">
+                <h3 class="text-2xl font-bold mb-2 text-safari-dark">旗舰物种跨区域对比</h3>
+                <p class="text-safari-muted mb-6 text-sm flex-grow">
+                    利用此面板对比特定物种群在最佳栖息地的出现概率，优化您的Safari或追踪路线。
+                </p>
+                <div class="flex gap-2 mb-6 bg-safari-light p-1 rounded-xl inline-flex self-start">
+                    <button onclick="updateComparison('primate')" class="comp-btn active px-5 py-2 bg-safari-primary text-white text-sm font-bold rounded-lg shadow transition">灵长类</button>
+                    <button onclick="updateComparison('predator')" class="comp-btn px-5 py-2 bg-transparent text-safari-dark hover:bg-gray-200 text-sm font-bold rounded-lg transition">肉食类</button>
+                    <button onclick="updateComparison('herbivore')" class="comp-btn px-5 py-2 bg-transparent text-safari-dark hover:bg-gray-200 text-sm font-bold rounded-lg transition">巨型草食</button>
+                </div>
+                <div class="chart-container h-[250px] w-full">
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Ecosystem Breakdown -->
+            <div class="bg-safari-dark text-white p-6 md:p-8 rounded-3xl shadow-md relative overflow-hidden flex flex-col">
+                <div class="relative z-10 flex flex-col h-full">
+                    <h3 class="text-2xl font-bold mb-2 text-safari-light">地形生境构成</h3>
+                    <p class="mb-6 text-sm text-gray-300 opacity-90 flex-grow">
+                        乌干达“连续栖息地梯度”的数据化呈现。这些多样的生境比例，支撑了极高的生物多样性。
+                    </p>
+                    <div class="chart-container h-[250px] w-full bg-black bg-opacity-20 rounded-2xl p-4 backdrop-blur-sm">
+                        <canvas id="ecosystemChart"></canvas>
+                    </div>
+                </div>
+                <div class="absolute -bottom-16 -right-16 w-64 h-64 bg-safari-primary rounded-full mix-blend-multiply filter blur-2xl opacity-50"></div>
+                <div class="absolute -top-16 -left-16 w-64 h-64 bg-safari-accent rounded-full mix-blend-multiply filter blur-2xl opacity-30"></div>
+            </div>
+        </section>
+
+        <!-- Wildlife Habits Section -->
+        <section id="wildlife-habits" class="bg-white p-8 md:p-10 rounded-3xl shadow-md border border-gray-100">
+            <div class="text-center mb-10">
+                <h3 class="text-3xl font-bold text-safari-dark mb-4">核心物种行为与习性洞察</h3>
+                <p class="text-safari-muted max-w-3xl mx-auto text-sm md:text-base">
+                    真正的 Safari 不仅仅是寻找动物，更是观察与理解。基于星巴数十年的野外观察，了解这些生态习性有助于预测动物的活动轨迹。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Gorilla Card -->
+                <div class="bg-safari-light rounded-2xl p-6 border border-gray-200 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl shadow-sm group-hover:scale-110 transition-transform">🦍</div>
+                        <div>
+                            <h4 class="font-bold text-safari-dark text-lg">山地大猩猩</h4>
+                            <p class="text-xs text-gray-500 font-semibold uppercase tracking-wider">Mountain Gorilla</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 text-sm text-safari-muted">
+                        <li><strong class="text-safari-primary">社会结构：</strong>高度凝聚的父系社会，由一只占主导地位的成年雄性（银背）领导家族。</li>
+                        <li><strong class="text-safari-primary">食性特征：</strong>纯素食者。每天消耗大量树叶、竹笋和植物茎干。</li>
+                        <li><strong class="text-safari-primary">独特习性：</strong>“温柔的巨人”，每天黄昏都会用树枝和叶子筑造新巢穴过夜。</li>
+                    </ul>
+                </div>
+
+                <!-- Chimpanzee Card -->
+                <div class="bg-safari-light rounded-2xl p-6 border border-gray-200 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl shadow-sm group-hover:scale-110 transition-transform">🐒</div>
+                        <div>
+                            <h4 class="font-bold text-safari-dark text-lg">黑猩猩</h4>
+                            <p class="text-xs text-gray-500 font-semibold uppercase tracking-wider">Chimpanzee</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 text-sm text-safari-muted">
+                        <li><strong class="text-safari-primary">社会结构：</strong>裂变-融合型社会，大群体白天会分散成小群觅食，社交关系复杂。</li>
+                        <li><strong class="text-safari-primary">生存智慧：</strong>最聪明的非人类灵长类之一，擅长制造和使用工具。</li>
+                        <li><strong class="text-safari-primary">沟通方式：</strong>通过极其喧闹的叫声在茂密的树冠层中进行通讯。</li>
+                    </ul>
+                </div>
+
+                <!-- Tree Climbing Lion Card -->
+                <div class="bg-safari-light rounded-2xl p-6 border border-gray-200 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl shadow-sm group-hover:scale-110 transition-transform">🦁</div>
+                        <div>
+                            <h4 class="font-bold text-safari-dark text-lg">爬树狮子</h4>
+                            <p class="text-xs text-gray-500 font-semibold uppercase tracking-wider">Tree-climbing Lion</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 text-sm text-safari-muted">
+                        <li><strong class="text-safari-primary">独特行为：</strong>伊沙沙地区的狮群习惯在白天爬上巨大的无花果树休息。</li>
+                        <li><strong class="text-safari-primary">行为动机：</strong>躲避极度炎热的地表温度及低空飞行的采采蝇。</li>
+                        <li><strong class="text-safari-primary">狩猎优势：</strong>高处视野为在长草区锁定猎物提供了战术优势。</li>
+                    </ul>
+                </div>
+
+                <!-- Hippo Card -->
+                <div class="bg-safari-light rounded-2xl p-6 border border-gray-200 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl shadow-sm group-hover:scale-110 transition-transform">🦛</div>
+                        <div>
+                            <h4 class="font-bold text-safari-dark text-lg">河马</h4>
+                            <p class="text-xs text-gray-500 font-semibold uppercase tracking-wider">Hippopotamus</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 text-sm text-safari-muted">
+                        <li><strong class="text-safari-primary">两栖节律：</strong>白天泡在水中降温防晒，夜间上岸觅食。</li>
+                        <li><strong class="text-safari-primary">领地意识：</strong>在水中极具领地意识，通过露出獠牙和喷洒粪便威慑对手。</li>
+                        <li><strong class="text-safari-primary">生态作用：</strong>将陆地营养物质转移到水体，滋养了鱼类系统。</li>
+                    </ul>
+                </div>
+
+                <!-- White Rhino Card -->
+                <div class="bg-safari-light rounded-2xl p-6 border border-gray-200 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl shadow-sm group-hover:scale-110 transition-transform">🦏</div>
+                        <div>
+                            <h4 class="font-bold text-safari-dark text-lg">南部白犀牛</h4>
+                            <p class="text-xs text-gray-500 font-semibold uppercase tracking-wider">Southern White Rhino</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 text-sm text-safari-muted">
+                        <li><strong class="text-safari-primary">食性特征：</strong>食草动物，拥有宽阔平坦的嘴唇像割草机一样啃食短草。</li>
+                        <li><strong class="text-safari-primary">感官能力：</strong>视力差，但听觉和嗅觉异常敏锐。受惊吓倾向结阵防御。</li>
+                        <li><strong class="text-safari-primary">社会性：</strong>比黑犀牛更具社会性，常见母犀牛带幼崽的小群体。</li>
+                    </ul>
+                </div>
+
+                <!-- Elephant Card -->
+                <div class="bg-safari-light rounded-2xl p-6 border border-gray-200 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl shadow-sm group-hover:scale-110 transition-transform">🐘</div>
+                        <div>
+                            <h4 class="font-bold text-safari-dark text-lg">非洲象</h4>
+                            <p class="text-xs text-gray-500 font-semibold uppercase tracking-wider">African Elephant</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 text-sm text-safari-muted">
+                        <li><strong class="text-safari-primary">社会结构：</strong>典型的母系社会，由最年长的女族长带领家族。</li>
+                        <li><strong class="text-safari-primary">沟通能力：</strong>能发出人类听不到的次声波，通过脚掌感知几公里外的震动。</li>
+                        <li><strong class="text-safari-primary">生态工程师：</strong>通过推倒树木和挖掘水源，极大地改变着草原的面貌。</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer / Call to Action -->
+        <section class="bg-safari-primary p-8 md:p-12 rounded-3xl text-center text-white shadow-lg relative overflow-hidden mt-12">
+            <div class="relative z-10">
+                <h3 class="text-2xl md:text-4xl font-bold mb-4">加入全球华人野保力量</h3>
+                <p class="text-safari-light max-w-2xl mx-auto mb-8 text-sm md:text-base opacity-90 leading-relaxed">
+                    了解数据是行动的第一步。无论是支持当地社区的野生动物管理区，还是深入布恩迪的古老雨林，每一次合规的生态旅游都在为非洲野生动物的未来贡献力量。欢迎关注我的野外探险纪实，与我一起守护非洲的生灵。
+                </p>
+                
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mb-8">
+                    <!-- 小红书联系方式 -->
+                    <div class="bg-white text-[#FF2442] px-6 py-3 rounded-full shadow-md flex items-center gap-3 font-bold text-lg hover:scale-105 transition-transform cursor-pointer border-2 border-transparent hover:border-[#FF2442]">
+                        <svg viewBox="0 0 1024 1024" class="w-6 h-6" fill="currentColor">
+                            <path d="M512 0C229.23 0 0 229.23 0 512s229.23 512 512 512 512-229.23 512-512S794.77 0 512 0zm218.66 756.24H293.34A61.64 61.64 0 0 1 231.7 694.6V329.4a61.64 61.64 0 0 1 61.64-61.64h418.66A61.64 61.64 0 0 1 773.64 329.4v365.2a61.64 61.64 0 0 1-61.64 61.64z"/>
+                            <path d="M699.4 466.86a24.1 24.1 0 0 0-24.1-24.1H536V324.96a24.1 24.1 0 0 0-48.2 0v117.8H348.7a24.1 24.1 0 0 0 0 48.2h139.1v173.9h-85.4a24.1 24.1 0 0 0 0 48.2h219.2a24.1 24.1 0 0 0 0-48.2h-85.4V491h139.1a24.1 24.1 0 0 0 24.1-24.1z"/>
+                        </svg>
+                        小红书：星巴野保日记
+                    </div>
+                </div>
+
+                <button class="bg-safari-accent hover:bg-red-700 text-white font-bold py-2 px-6 rounded-full shadow-lg transition transform hover:-translate-y-1 text-sm opacity-80 hover:opacity-100" onclick="window.scrollTo(0,0)">
+                    ↑ 返回顶部查阅数据
+                </button>
+            </div>
+            <div class="absolute inset-0 bg-black opacity-10"></div>
+            <div class="absolute -bottom-20 -left-20 w-64 h-64 bg-[#D32F2F] rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+            <div class="absolute -top-20 -right-20 w-64 h-64 bg-green-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-8 text-safari-muted text-sm pb-12">
+        <p class="font-semibold text-safari-dark mb-1">马拉野保学院 (Mara Conservation Academy)</p>
+        <p>&copy; 2026 数据源于《乌干达野生动物观察指南》。本页面由野生动物保护探险家 星巴 (Simba) 策划与发布。</p>
+    </footer>
+
+    <script>
+        // --- DATA SECTION ---
+        const stats = [
+            { id: 'stat-np', target: 10 },
+            { id: 'stat-wr', target: 12 },
+            { id: 'stat-ws', target: 7 },
+            { id: 'stat-cw', target: 5 }
+        ];
+
+        const parkData = {
+            bwindi: {
+                id: 'bwindi',
+                name: '布恩迪难以穿越的国家公园',
+                englishName: 'Bwindi Impenetrable National Park',
+                tag: '世界遗产 | 灵长类避难所',
+                icon: '🦍',
+                desc: '典型的高海拔古老雨林生态，拥有全球近一半的野生山地大猩猩种群。这里的地形崎岖，但观测回报率极高。',
+                longDesc: `
+                    <p><strong>生态纵览：</strong>布恩迪（Bwindi）在当地语言中意为“黑暗之地”，这座国家公园是更新世冰期保留下来的古老原始森林，面积约321平方公里。它位于阿尔伯丁裂谷的边缘，地势极其崎岖，垂直梯度造就了极高的植物多样性。</p>
+                    <p><strong>保护现状与核心体验：</strong>这里是约一半全球现存野生山地大猩猩（Mountain Gorillas）的最后避难所。严格的探访许可制度（Gorilla Trekking Permits）控制了人类活动的干扰，高昂费用也直接反哺了当地社区与反盗猎巡逻。徒步穿越密林寻找大猩猩家族，被公认为全球最具震撼力的野生动物体验之一。</p>
+                `,
+                species: { '山地大猩猩': 98, '黑猩猩': 15, '森林象': 25, '特有鸟类': 85, '羚羊类': 10 }
+            },
+            queen_elizabeth: {
+                id: 'queen_elizabeth',
+                name: '伊丽莎白女王国家公园',
+                englishName: 'Queen Elizabeth National Park',
+                tag: '稀树草原 | 生物多样性之王',
+                icon: '🦁',
+                desc: '以伊沙沙(Ishasha)地区罕见的爬树狮子和卡津加运河(Kazinga Channel)密集的河马群闻名，是乌干达最受欢迎的草原公园。',
+                longDesc: `
+                    <p><strong>生态纵览：</strong>作为乌干达最著名的生物多样性热点，该公园融合了广袤的稀树草原、茂密的森林、火山口湖泊群以及广阔的湿地。长达32公里的卡津加运河连接着爱德华湖与乔治湖，构成了极重要的生态走廊和水源地。</p>
+                    <p><strong>保护现状与核心体验：</strong>最具标志性的景观是南部伊沙沙巨大的无花果树上的“爬树狮子”。运河游船（Boat Safari）为游客提供了近距离安全观察世界最高密度河马群以及数千只水鸟的绝佳视角。近年来推行防狮围栏和蜜蜂篱笆项目，以缓解边缘地区的人兽冲突。</p>
+                `,
+                species: { '爬树狮子': 65, '非洲草原象': 95, '河马': 99, '乌干达赤羚': 100, '花豹': 35 }
+            },
+            murchison: {
+                id: 'murchison',
+                name: '默奇森瀑布国家公园',
+                englishName: 'Murchison Falls National Park',
+                tag: '河流生态 | 规模最大',
+                icon: '🦒',
+                desc: '被壮观的尼罗河一分为二。这里是罗斯柴尔德长颈鹿在全球最大的栖息地，拥有极其丰富的河流及草原生态系统。',
+                longDesc: `
+                    <p><strong>生态纵览：</strong>作为乌干达面积最大的保护区，默奇森国家公园被维多利亚尼罗河横劈为两半。河流在公园西部从狭窄峡谷奔腾而出，跌落43米，形成了水力最猛烈的默奇森瀑布。</p>
+                    <p><strong>保护现状与核心体验：</strong>北部草原不仅是极度濒危的罗斯柴尔德长颈鹿最大的天然繁衍地，也是大型象群和狮群的领地。沿着尼罗河前往瀑布底部的游船之旅，可以观测到体型庞大的尼罗鳄和难以捕捉的鲸头鹳（Shoebill）。目前的挑战主要来自石油勘探对生态廊道的潜在威胁。</p>
+                `,
+                species: { '长颈鹿': 98, '尼罗鳄': 95, '非洲象': 85, '狮群': 60, '鲸头鹳': 20 }
+            },
+            kibale: {
+                id: 'kibale',
+                name: '基巴莱国家公园',
+                englishName: 'Kibale National Park',
+                tag: '热带森林 | 世界灵长类之都',
+                icon: '🐒',
+                desc: '被誉为"世界灵长类之都"，这里记录有13种灵长类动物，是全非洲追踪野生黑猩猩体验最佳、成功率最高的地方。',
+                longDesc: `
+                    <p><strong>生态纵览：</strong>基巴莱拥有乌干达保存最完好的中海拔热带森林之一，树冠高度可达55米。这种混合林为各种树栖动物提供了完美的生存空间，是重要的生态走廊。</p>
+                    <p><strong>保护现状与核心体验：</strong>公园以高达13种灵长类动物的密度震惊学术界，其中最引人瞩目的是约1500只野生黑猩猩。基巴莱不仅是游客进行“黑猩猩追踪”的首选地，更是珍·古道尔研究所进行行为学研究的核心基地。这里强调将生态旅游收入转化为森林巡逻和社区替代生计。</p>
+                `,
+                species: { '黑猩猩': 92, '红尾猴': 88, '黑白疣猴': 85, '森林象': 15, '非洲金猫': 5 }
+            },
+            kidepo: {
+                id: 'kidepo',
+                name: '基代波河谷国家公园',
+                englishName: 'Kidepo Valley National Park',
+                tag: '半干旱荒野 | 极度偏远',
+                icon: '🐆',
+                desc: '位于北部边境，呈现典型的半干旱稀树草原地貌，荒野感极强。这里拥有乌干达境内唯一的野生猎豹种群及大规模水牛群。',
+                longDesc: `
+                    <p><strong>生态纵览：</strong>隐藏在乌干达东北部的崎岖山脉中，基代波是该国最偏远、荒野感最强的国家公园。受苏丹萨赫勒气候影响，呈现出极度干燥的半干旱草原风貌。</p>
+                    <p><strong>保护现状与核心体验：</strong>这种气候孕育了乌干达其他地方难得一见的物种，如野生猎豹、斑鬣狗以及野生鸵鸟。旱季时成百上千头水牛聚集在纳鲁斯河谷的场景令人震撼。由于位置偏远，此处的游客量极少，为野保探索者保留了最原汁原味的“旧日非洲”体验。</p>
+                `,
+                species: { '水牛群': 99, '非洲象': 80, '狮群': 70, '猎豹': 25, '鸵鸟': 90 }
+            },
+            lake_mburo: {
+                id: 'lake_mburo',
+                name: '姆布罗湖国家公园',
+                englishName: 'Lake Mburo National Park',
+                tag: '湿地草原 | 斑马之乡',
+                icon: '🦓',
+                desc: '乌干达最小的萨王纳国家公园，以丰富的有蹄类动物闻名，也是乌干达境内唯一能容易观察到野生斑马和黑斑羚的核心保护区。',
+                longDesc: `
+                    <p><strong>生态纵览：</strong>作为面积最小的稀树草原国家公园，姆布罗湖区被广阔的金合欢林地覆盖，内部散布着5个相连的湖泊及大片纸莎草湿地。</p>
+                    <p><strong>保护现状与核心体验：</strong>这里是乌干达唯一大量分布平原斑马和黑斑羚的国家公园。由于没有大型猫科动物或大象的严重威胁，有蹄类动物极其繁盛。这也使得这里成为极少数允许游客在护林员陪同下进行野外徒步、山地骑行甚至骑马Safari的保护区。</p>
+                `,
+                species: { '斑马': 95, '黑斑羚': 99, '河马': 85, '花豹': 25, '大角斑羚': 40 }
+            },
+            ziwa_rhino: {
+                id: 'ziwa_rhino',
+                name: '奇瓦犀牛保护地',
+                englishName: 'Ziwa Rhino Sanctuary',
+                tag: '私人保护地 | 徒步寻犀',
+                icon: '🦏',
+                desc: '乌干达唯一可以在野外追踪白犀牛的据点。这里通过严格的保护项目，允许游客在武装护林员的带领下徒步近距离观察南部白犀牛。',
+                longDesc: `
+                    <p><strong>生态纵览：</strong>奇瓦犀牛保护地是一片私人管理的灌木丛和湿地，位于前往默奇森瀑布的必经之路上，是乌干达政府与民间合作恢复犀牛种群的核心繁育基地。</p>
+                    <p><strong>保护现状与核心体验：</strong>乌干达的野生犀牛曾在战乱中区域性灭绝。奇瓦项目于2005年重新引入南部白犀牛。至今，在24小时武装护林员严密保护下，犀牛家族稳步壮大。游客可以深入灌木丛体验徒步追踪，收入全额用于支持高昂的反盗猎安保成本。</p>
+                `,
+                species: { '南部白犀牛': 99, '水羚': 70, '苇羚': 60, '穿山甲': 5, '丛林羚': 50 }
+            },
+            budongo: {
+                id: 'budongo',
+                name: '布东古森林保护地',
+                englishName: 'Budongo Central Forest Reserve',
+                tag: '热带红木林 | 观鸟与灵长类',
+                icon: '🦅',
+                desc: '东非最大的红木森林区，紧邻默奇森瀑布。这里不仅是野生黑猩猩的绝佳追踪地，更是观察普氏阔嘴鸟等罕见林地鸟类的天堂。',
+                longDesc: `
+                    <p><strong>生态纵览：</strong>布东古是东非面积最大的桃花心木林区，由于毗邻默奇森瀑布国家公园南部，形成了一个从热带森林向开阔草原过渡的完美生态连通带。</p>
+                    <p><strong>保护现状与核心体验：</strong>布东古是约800多只野生黑猩猩的家园。卡尼约·帕比迪生态旅游站点提供了高成功率的黑猩猩追踪体验。此外，“皇家英里”林荫道是全球观鸟爱好者的朝圣地。持续面临的保护挑战主要是历史上的选择性伐木及周边农耕用地的扩张。</p>
+                `,
+                species: { '黑猩猩': 80, '蓝猴': 75, '黑白疣猴': 85, '特有鸟类': 95, '树穿山甲': 10 }
+            },
+            rwenzori: {
+                id: 'rwenzori',
+                name: '鲁文佐里山国家公园',
+                englishName: 'Rwenzori Mountains National Park',
+                tag: '高山生态 | 月亮之山',
+                icon: '⛰️',
+                desc: '被称为“月亮之山”，以独特的赤道雪峰冰川、巨型高山植物和极具挑战的徒步路线闻名，隐匿着独特的高山特有物种。',
+                longDesc: `
+                    <p><strong>生态纵览：</strong>由地壳断裂挤压形成的非火山性断块山脉，最高峰达5109米。植被从高山森林、竹林过渡到巨型半边莲高山沼泽带，最后直达赤道冰川。</p>
+                    <p><strong>保护现状与核心体验：</strong>受全球气候变暖影响，其赤道冰川正在快速消退，威胁到了依赖特定海拔的高山特有物种（如鲁文佐里红木羚羊）。对于顶级探险家，这里提供全非洲最湿滑但风景最为超现实的登山体验。保护工作侧重气候监测和高山流域的保护。</p>
+                `,
+                species: { '高山猴': 60, '特有变色龙': 70, '鲁文佐里豹': 5, '高山鸟类': 85, '红木羚羊': 40 }
+            }
+        };
+
+        const comparisonData = {
+            'primate': {
+                label: '灵长类观测概率 (%)',
+                color: '#4A6741',
+                labels: ['基巴莱 (黑猩猩)', '布恩迪 (山地大猩猩)', '女王公园 (黑猩猩)', '默奇森 (狒狒)'],
+                data: [92, 98, 15, 80]
+            },
+            'predator': {
+                label: '肉食猫科观测概率 (%)',
+                color: '#D32F2F',
+                labels: ['女王公园 (爬树狮)', '基代波 (猎豹)', '默奇森 (狮子)', '全境平均 (花豹)'],
+                data: [65, 25, 60, 30]
+            },
+            'herbivore': {
+                label: '巨型草食动物概率 (%)',
+                color: '#D4A373',
+                labels: ['女王公园 (河马)', '默奇森 (长颈鹿)', '基代波 (水牛群)', '基巴莱 (森林象)'],
+                data: [99, 98, 99, 15]
+            }
+        };
+
+        // --- GLOBAL VARIABLES ---
+        let visibilityChartInstance = null;
+        let comparisonChartInstance = null;
+        let ecosystemChartInstance = null;
+
+        // --- CORE FUNCTIONS ---
+
+        function setupCounters() {
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounters();
+                        obs.disconnect();
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            const section = document.querySelector('.counter-section');
+            if(section) observer.observe(section);
+        }
+
+        function animateCounters() {
+            stats.forEach(stat => {
+                let current = 0;
+                const el = document.getElementById(stat.id);
+                if (!el) return;
+                const target = stat.target;
+                const duration = 1500;
+                const interval = 30;
+                const increment = target / (duration / interval); 
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        el.innerText = target;
+                        clearInterval(timer);
+                    } else {
+                        el.innerText = Math.floor(current);
+                    }
+                }, interval);
+            });
+        }
+
+        function initApp() {
+            setupCounters();
+            
+            const parkListEl = document.getElementById('park-list');
+            
+            Object.values(parkData).forEach((park) => {
+                const btn = document.createElement('button');
+                btn.className = `nav-btn w-full text-left px-4 py-4 lg:py-3 rounded-2xl lg:rounded-xl border border-transparent bg-white hover:bg-safari-light transition-all flex items-center gap-3 font-semibold text-safari-dark shadow-sm whitespace-nowrap lg:whitespace-normal`;
+                // Add an ID to the button matching the park ID for easy selection via footprint tags
+                btn.id = `btn-${park.id}`; 
+                btn.innerHTML = `
+                    <span class="icon-span text-3xl transition-transform duration-300 flex-shrink-0">${park.icon}</span> 
+                    <div class="flex flex-col overflow-hidden w-full">
+                        <span class="truncate text-base">${park.name}</span>
+                        <span class="text-xs font-normal text-gray-500 tracking-tight mt-0.5 truncate">${park.englishName}</span>
+                    </div>
+                `;
+                btn.onclick = () => selectPark(park.id, btn);
+                parkListEl.appendChild(btn);
+            });
+
+            initComparisonChart();
+            initEcosystemChart();
+
+            // FIX: Safely select the first button inside the list, ignoring text nodes/comments
+            const firstBtn = parkListEl.querySelector('button');
+            if (firstBtn) {
+                firstBtn.click();
+            }
+        }
+
+        function selectPark(parkId, btnElement) {
+            document.querySelectorAll('.nav-btn').forEach(b => {
+                b.classList.remove('active', 'border-safari-primary');
+                b.classList.add('border-transparent');
+            });
+            if(btnElement) {
+                btnElement.classList.add('active');
+            }
+
+            const park = parkData[parkId];
+            const detailsContainer = document.getElementById('park-details');
+            
+            detailsContainer.classList.remove('opacity-100', 'translate-y-0');
+            detailsContainer.classList.add('opacity-0', 'translate-y-4');
+            
+            setTimeout(() => {
+                document.getElementById('park-title').innerText = park.name;
+                document.getElementById('park-title-en').innerText = park.englishName;
+                document.getElementById('park-desc').innerText = park.desc;
+                document.getElementById('park-long-desc').innerHTML = park.longDesc;
+                document.getElementById('park-icon').innerText = park.icon;
+                document.getElementById('park-tag').innerText = park.tag;
+                
+                updateVisibilityChart(park);
+                
+                detailsContainer.classList.remove('opacity-0', 'translate-y-4');
+                detailsContainer.classList.add('opacity-100', 'translate-y-0');
+            }, 300);
+        }
+
+        function updateVisibilityChart(park) {
+            const ctx = document.getElementById('visibilityChart').getContext('2d');
+            const labels = Object.keys(park.species);
+            const data = Object.values(park.species);
+
+            if (visibilityChartInstance) {
+                visibilityChartInstance.destroy();
+            }
+
+            const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, '#4A6741'); 
+            gradient.addColorStop(1, 'rgba(74, 103, 65, 0.6)');
+
+            visibilityChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: '单次观测概率 (%)',
+                        data: data,
+                        backgroundColor: gradient,
+                        borderRadius: 6,
+                        barPercentage: 0.6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: { duration: 800, easing: 'easeOutQuart' },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: { color: 'rgba(0,0,0,0.05)', borderDash: [5, 5] },
+                            ticks: { font: { family: "'Segoe UI', sans-serif" } }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { 
+                                font: { family: "'Segoe UI', sans-serif", weight: 'bold' },
+                                color: '#2C3E2D'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#2C3E2D',
+                            titleFont: { size: 14 },
+                            bodyFont: { size: 14, weight: 'bold' },
+                            padding: 12,
+                            displayColors: false,
+                            callbacks: { label: (context) => `可见率: ${context.raw}%` }
+                        }
+                    }
+                }
+            });
+        }
+
+        function initComparisonChart() {
+            const ctx = document.getElementById('comparisonChart').getContext('2d');
+            const initCategory = 'primate';
+            
+            comparisonChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: comparisonData[initCategory].labels,
+                    datasets: [{
+                        label: comparisonData[initCategory].label,
+                        data: comparisonData[initCategory].data,
+                        backgroundColor: comparisonData[initCategory].color,
+                        borderRadius: 4,
+                        barPercentage: 0.7
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        x: { 
+                            max: 100, 
+                            grid: { color: 'rgba(0,0,0,0.05)' },
+                            title: { display: true, text: '观测概率 (%)', color: '#7A8B7A' }
+                        },
+                        y: { 
+                            grid: { display: false },
+                            ticks: { font: { weight: 'bold' }, color: '#2C3E2D' }
+                        }
+                    },
+                    plugins: { 
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(0,0,0,0.8)',
+                            callbacks: { label: (context) => `${context.raw}%` }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateComparison(category) {
+            document.querySelectorAll('.comp-btn').forEach(btn => {
+                if(btn.getAttribute('onclick').includes(category)) {
+                    btn.classList.remove('bg-transparent', 'text-safari-dark');
+                    btn.classList.add('bg-safari-primary', 'text-white', 'active');
+                } else {
+                    btn.classList.remove('bg-safari-primary', 'text-white', 'active');
+                    btn.classList.add('bg-transparent', 'text-safari-dark');
+                }
+            });
+
+            const dataObj = comparisonData[category];
+            comparisonChartInstance.data.labels = dataObj.labels;
+            comparisonChartInstance.data.datasets[0].label = dataObj.label;
+            comparisonChartInstance.data.datasets[0].data = dataObj.data;
+            comparisonChartInstance.data.datasets[0].backgroundColor = dataObj.color;
+            comparisonChartInstance.update();
+        }
+
+        function initEcosystemChart() {
+            const ctx = document.getElementById('ecosystemChart').getContext('2d');
+            ecosystemChartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['稀树草原 (Savannah)', '热带雨林 (Rainforest)', '湿地/湖泊 (Wetlands)', '高山/其他 (Montane)'],
+                    datasets: [{
+                        data: [42, 35, 18, 5],
+                        backgroundColor: ['#D4A373', '#4A6741', '#7A8B7A', '#F4F1EA'],
+                        borderWidth: 2,
+                        borderColor: '#2C3E2D'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '65%',
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            labels: { 
+                                color: '#ffffff', 
+                                font: { size: 12, family: "'Segoe UI', sans-serif" },
+                                padding: 15,
+                                usePointStyle: true,
+                                pointStyle: 'circle'
+                            }
+                        },
+                        tooltip: { callbacks: { label: (context) => ` ${context.label}: ${context.raw}%` } }
+                    }
+                }
+            });
+        }
+
+        function scrollToAndSelect(parkId) {
+            const explorerSection = document.getElementById('interactive-explorer');
+            explorerSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            setTimeout(() => {
+                // Ensure we use the correct ID mapped in our parkData object
+                const btn = document.getElementById(`btn-${parkId}`);
+                if(btn) {
+                    btn.click();
+                    // Optional: scroll slightly down on mobile to see content
+                    if (window.innerWidth < 1024) {
+                        setTimeout(() => {
+                            document.getElementById('park-details').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }, 300);
+                    }
+                }
+            }, 600);
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+
+    </script>
+</body>
+</html>
